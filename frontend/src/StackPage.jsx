@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
 const projects = [
   { title: "RAG Question Answering", group: "LLMs", image: "/attention.jpg",
@@ -31,7 +31,7 @@ export default function StackPage() {
 
         <div className="grid">
           {shown.map((p) => (
-            <article className="card" key={p.title} style={{ background: "#172036", borderColor: "#334155" }}>
+            <a className="card" key={p.title} href={"/contact?project=" + encodeURIComponent(p.title)} style={{ background: "#172036", borderColor: "#334155" }}>
               <div style={{ overflow: "hidden", borderRadius: 8, marginBottom: "1rem" }}>
                 <img src={p.image} alt="" style={{ display: "block", transform: p.zoom ? "scale(1.4)" : "none", transformOrigin: "100% 100%" }} />
               </div>
@@ -41,7 +41,7 @@ export default function StackPage() {
               <div className="row" style={{ marginTop: "1rem", gap: ".5rem" }}>
                 {p.tags.map((t) => <span key={t} style={{ border: "1px solid #334155", borderRadius: 6, padding: "0 .5rem", fontSize: ".8rem" }}>{t}</span>)}
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

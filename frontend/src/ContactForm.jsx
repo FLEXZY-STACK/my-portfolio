@@ -1,8 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
 export default function ContactForm() {
   const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const project = new URLSearchParams(window.location.search).get("project"); const ask = project ? `Please give me access to your project "${project}". My GitHub username is: ` : "";
 
   async function send(e) {
     e.preventDefault();
@@ -32,7 +32,7 @@ export default function ContactForm() {
       <h2>Let’s connect</h2>
       <label>Name<input name="name" required minLength="2" maxLength="100" /></label>
       <label>Email<input name="email" type="email" required /></label>
-      <label>Message<textarea name="body" rows="5" required minLength="10" maxLength="2000" /></label>
+      <label>Message<textarea name="body" defaultValue={ask} rows="5" required minLength="10" maxLength="2000" /></label>
       <button className="button" disabled={busy}>{busy ? "Sending..." : "Send message"}</button>
       <p role="status">{note}</p>
     </form>

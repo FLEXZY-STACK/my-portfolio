@@ -103,11 +103,11 @@ export default function App() {
       <Routes>
         <Route path="/resume" element={<Resume />} /> <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Cards title="Projects" items={projects.map((p) => (
-          <article className="card" key={p.title}>
+          <a className="card" key={p.title} href={"/contact?project=" + encodeURIComponent(p.title)}>
             {p.image && <img src={p.image} alt="" />}
             <h2>{p.title}</h2>
             <p>{p.text}</p>
-          </article>
+          </a>
         ))} />} />
         <Route path="/stack" element={<StackPage />} />
         <Route path="/contact" element={<section className="wrap"><ContactForm /></section>} />
@@ -116,6 +116,8 @@ export default function App() {
     </>
   );
 }
+
+
 
 
 
