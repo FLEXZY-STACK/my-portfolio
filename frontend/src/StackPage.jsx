@@ -31,7 +31,7 @@ export default function StackPage() {
 
         <div className="grid">
           {shown.map((p) => (
-            <a className="card" key={p.title} href={"/contact?project=" + encodeURIComponent(p.title)} style={{ background: "#172036", borderColor: "#334155" }}>
+            <a className="card" key={p.title} href={p.github || "https://github.com/FLEXZY-STACK?tab=repositories"} target="_blank" rel="noreferrer" style={{ background: "#172036", borderColor: "#334155" }}>
               <div style={{ overflow: "hidden", borderRadius: 8, marginBottom: "1rem" }}>
                 <img src={p.image} alt="" style={{ display: "block", transform: p.zoom ? "scale(1.4)" : "none", transformOrigin: "100% 100%" }} />
               </div>
@@ -48,3 +48,4 @@ export default function StackPage() {
     </div>
   );
 }
+

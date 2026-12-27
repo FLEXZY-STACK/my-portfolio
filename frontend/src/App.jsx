@@ -103,7 +103,7 @@ export default function App() {
       <Routes>
         <Route path="/resume" element={<Resume />} /> <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Cards title="Projects" items={projects.map((p) => (
-          <a className="card" key={p.title} href={"/contact?project=" + encodeURIComponent(p.title)}>
+          <a className="card" key={p.title} href={p.github || "https://github.com/FLEXZY-STACK?tab=repositories"} target="_blank" rel="noreferrer">
             {p.image && <img src={p.image} alt="" />}
             <h2>{p.title}</h2>
             <p>{p.text}</p>
@@ -116,6 +116,7 @@ export default function App() {
     </>
   );
 }
+
 
 
 
