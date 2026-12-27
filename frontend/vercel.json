@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/api/:path*","destination":"https://my-portfolio-1-l7gc.onrender.com/api/:path*"},{"source":"/uploads/:path*","destination":"https://my-portfolio-1-l7gc.onrender.com/uploads/:path*"},{"source":"/achievements.json","destination":"https://my-portfolio-1-l7gc.onrender.com/achievements.json"},{"source":"/(.*)","destination":"/index.html"}]}
